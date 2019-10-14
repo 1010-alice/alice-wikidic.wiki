@@ -1,7 +1,11 @@
 > Unified Audit (ORACLE 12c New Feature)
 <hr/>
 
-* Setting Value
+* ### Enable/Disable CHECK
+
+select value from v$option where parameter = 'Unified Auditing'; ---- (Default : false)
+
+* ### Setting Value
 
 `Audit Memory queue size` : **unified_audit_sga_queue_size** --> 1048576 byte(default)
 
@@ -15,13 +19,13 @@
 
 <br>
 
-* 처리 Package
+* ### 처리 Package
 
 `DBMS_AUDIT_MGMT` [oracle_doc](https://docs.oracle.com/database/121/ARPLS/d_audit_mgmt.htm#ARPLS241)
 
 <br>
 
-* 활성화
+* ### 활성화
 
 >Before you begin
 >>You must have the AUDIT_SYSTEM system privilege or the AUDIT_ADMIN role to complete the following steps.
@@ -55,3 +59,8 @@ To verify that unified auditing is enabled, connect to the Oracle database with 
 `select * from v$option where PARAMETER = 'Unified Auditing';`
 
 Verify that the command returns one row with VALUE equal to "TRUE".
+
+
+![](https://docs.oracle.com/database/121/SQLRF/img/create_audit_policy.gif)
+
+![](https://docs.oracle.com/database/121/SQLRF/img/create_audit_policy.gif)
